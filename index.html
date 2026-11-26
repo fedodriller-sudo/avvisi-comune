@@ -32,7 +32,10 @@
   </script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/app.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css?v=10">
 </head>
 <body>
   <div class="top-tools" id="top-tools">
@@ -50,9 +53,13 @@
   <div id="app">
     <!-- Schermata 1: scelta data -->
     <section id="screen-home" class="screen screen--active" aria-labelledby="home-title">
-      <header class="header">
-        <div class="header-title-row">
-          <h1 class="comune-name" id="comune-name">Avvisi Comune</h1>
+      <header class="header hero">
+        <div class="header-title-row hero-row">
+          <img src="icons/icon.svg" alt="" class="hero-mark" width="48" height="48" />
+          <div class="hero-text">
+            <p class="hero-eyebrow" id="hero-eyebrow">Bolzano · BZ</p>
+            <h1 class="comune-name" id="comune-name">Avvisi Comune</h1>
+          </div>
         </div>
         <p class="meta-line" id="meta-line"></p>
       </header>
@@ -81,19 +88,19 @@
       </div>
 
       <section class="home-feed">
-        <h2 class="feed-heading" id="home-closures-title">Chiusure strade questa settimana</h2>
+        <h2 class="feed-heading feed-heading--closures"><span class="feed-icon" aria-hidden="true">🚧</span><span id="home-closures-title">Chiusure strade questa settimana</span></h2>
         <p class="feed-sub" id="home-closures-sub"></p>
         <div class="highlight-list" id="home-closures" aria-live="polite"></div>
 
-        <h2 class="feed-heading" id="home-events-title">Eventi in arrivo</h2>
+        <h2 class="feed-heading feed-heading--events"><span class="feed-icon" aria-hidden="true">📅</span><span id="home-events-title">Eventi in arrivo</span></h2>
         <p class="feed-sub" id="home-events-sub"></p>
         <div class="highlight-list" id="home-events" aria-live="polite"></div>
 
-        <h2 class="feed-heading" id="home-week-title">Altri avvisi questa settimana</h2>
+        <h2 class="feed-heading feed-heading--week"><span class="feed-icon" aria-hidden="true">📋</span><span id="home-week-title">Altri avvisi questa settimana</span></h2>
         <p class="feed-sub" id="home-week-sub"></p>
         <div class="highlight-list" id="home-week" aria-live="polite"></div>
 
-        <h2 class="feed-heading" id="home-sites-title">Siti e fonti ufficiali</h2>
+        <h2 class="feed-heading feed-heading--sites"><span class="feed-icon" aria-hidden="true">🔗</span><span id="home-sites-title">Siti e fonti ufficiali</span></h2>
         <ul class="site-links" id="home-sites" aria-live="polite"></ul>
       </section>
 
@@ -133,6 +140,6 @@
       <p class="empty hidden" id="empty">Nessun avviso in questa data per la sezione selezionata.</p>
     </section>
   </div>
-  <script src="js/app.js?v=9" type="module"></script>
+  <script src="js/app.js?v=10" type="module"></script>
 </body>
 </html>

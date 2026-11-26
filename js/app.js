@@ -241,8 +241,10 @@ function renderHighlightCard(a) {
   const img = imageFor(a);
   card.className = "highlight-card highlight-card--photo";
   card.innerHTML = `
-    <img class="highlight-img" src="${escapeAttr(img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-  <div class="highlight-body">
+    <div class="highlight-img-wrap">
+      <img class="highlight-img" src="${escapeAttr(img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    </div>
+    <div class="highlight-body">
     <div class="highlight-card-head">
       <span class="badge badge--${tipo}">${escapeHtml(tipoLabel(tipo))}</span>
       <span class="highlight-dates">${escapeHtml(formatRange(a.inizio || a.data, a.fine || a.data))}</span>
@@ -346,6 +348,11 @@ function renderMeta() {
   const meta = state.data?.meta;
   const zona = state.giorno?.meta?.zona || meta?.comune || "Bolzano";
   document.getElementById("comune-name").textContent = zona;
+  const eyebrow = document.getElementById("hero-eyebrow");
+  if (eyebrow) {
+    const prov = meta?.provincia && meta.provincia !== "—" ? meta.provincia : "BZ";
+    eyebrow.textContent = `${zona.split("·")[0].trim()} · ${prov}`;
+  }
   const line = [];
   if (meta?.provincia && meta?.provincia !== "—") line.push(meta.provincia);
   if (meta?.aggiornato) line.push(`${t("metaAvvisi")} ${meta.aggiornato}`);
