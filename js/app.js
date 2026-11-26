@@ -10,11 +10,7 @@ import {
 
 const DATA_URL = "data/avvisi.json";
 const GIORNO_URL = "data/giorno.json";
-const NEWS_PLACEHOLDER =
-  "data:image/svg+xml," +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 3"><rect fill="#243040" width="4" height="3"/></svg>'
-  );
+const SOURCES_URL = "data/sources.json";
 const MANY_CLOSURES = 4;
 const STORAGE_DATE = "avvisi-selected-date";
 
@@ -30,6 +26,7 @@ const TIPO_ORDER = [
 let state = {
   data: null,
   giorno: null,
+  sources: null,
   screen: "home",
   selectedDate: null,
   section: "tutti",
@@ -114,6 +111,12 @@ async function loadGiorno() {
   return res.json();
 }
 
+async function loadSources() {
+  const res = await fetch(`${SOURCES_URL}?t=${Date.now()}`, { cache: "no-store" });
+  if (!res.ok) throw new Error(`HTTP sources ${res.status}`);
+  return res.json();
+}
+
 function decodeEntities(s) {
   if (!s) return "";
   const t = document.createElement("textarea");
@@ -121,102 +124,173 @@ function decodeEntities(s) {
   return t.value;
 }
 
-function notizieForDate(iso) {
-  return (state.giorno?.notizie || []).filter((n) => n.data === iso);
+function mondayOfWeek(refIso = isoToday()) {
+  const d = parseDay(refIso);
+  const wd = d.getDay();
+  const shift = wd === 0 ? -6 : 1 - wd;
+  const m = new Date(d);
+  m.setDate(m.getDate() + shift);
+  return m;
 }
 
-function eventiForDate(iso) {
-  const fromGiorno = (state.giorno?.eventi || []).filter((e) => {
-    if (e.data === iso) return true;
-    return activeOnDate(
-      { inizio: e.data || e.inizio, fine: e.fine || e.data, tipo: "evento" },
-      iso
-    );
-  });
+function isoFromDate(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function weekBounds() {
+  const start = mondayOfWeek();
+  const end = new Date(start);
+  end.setDate(end.getDate() + 6);
+  return { start, end };
+}
+
+function overlapsWeek(aviso, weekStart, weekEnd) {
+  const start = parseDay(aviso.inizio) || parseDay(aviso.fine);
+  const end = parseDay(aviso.fine) || parseDay(aviso.inizio) || start;
+  if (!start) return true;
+  const e = end || start;
+  return start <= weekEnd && e >= weekStart;
+}
+
+function refDateForSort(a) {
+  return (
+    parseDay(a.inizio) ||
+    parseDay(a.data) ||
+    parseDay(a.fine) ||
+    new Date(8640000000000000)
+  );
+}
+
+function allEventi() {
+  const fromGiorno = (state.giorno?.eventi || []).map((e) => ({
+    ...e,
+    inizio: e.inizio || e.data,
+    fine: e.fine || e.data,
+    tipo: "evento",
+  }));
   const fromAvvisi = (state.data?.avvisi || [])
-    .filter((a) => a.tipo === "evento" && activeOnDate(a, iso))
-    .map((a) => ({
-      id: `avviso-${a.id}`,
-      titolo: a.titolo,
-      descrizione: a.descrizione,
-      luogo: a.luogo,
-      data: iso,
-      ora: a.ora || null,
-      immagine: a.immagine || null,
-      link: a.link,
-      fonte: a.fonte || t("avvisoFonte"),
-    }));
+    .filter((a) => a.tipo === "evento")
+    .map((a) => ({ ...a }));
   const seen = new Set();
-  const merged = [];
+  const out = [];
   for (const e of [...fromGiorno, ...fromAvvisi]) {
     const k = e.id || e.titolo;
     if (seen.has(k)) continue;
     seen.add(k);
-    merged.push(e);
+    out.push(e);
   }
-  return merged;
+  return out;
+}
+
+function recentEvents(limit = 10) {
+  const today = parseDay(isoToday());
+  return allEventi()
+    .filter((e) => {
+      const end = parseDay(e.fine) || parseDay(e.inizio) || parseDay(e.data);
+      return end && end >= today;
+    })
+    .sort((a, b) => refDateForSort(a) - refDateForSort(b))
+    .slice(0, limit);
+}
+
+function closuresThisWeek() {
+  const { start, end } = weekBounds();
+  return (state.data?.avvisi || [])
+    .filter((a) => a.tipo === "chiusura_strada" && overlapsWeek(a, start, end))
+    .sort((a, b) => refDateForSort(a) - refDateForSort(b));
+}
+
+function otherThisWeek() {
+  const { start, end } = weekBounds();
+  const tipi = new Set(["manifesto", "lavori", "ordinanza"]);
+  return (state.data?.avvisi || [])
+    .filter((a) => tipi.has(a.tipo) && overlapsWeek(a, start, end))
+    .sort((a, b) => refDateForSort(a) - refDateForSort(b));
+}
+
+function formatWeekLabel() {
+  const { start, end } = weekBounds();
+  const o = { day: "numeric", month: "short" };
+  return `${start.toLocaleDateString(getDateLocale(), o)} – ${end.toLocaleDateString(getDateLocale(), o)}`;
+}
+
+function renderHighlightCard(a) {
+  const card = document.createElement("article");
+  card.className = "highlight-card";
+  const tipo = a.tipo || "altro";
+  const luogo = a.luogo || (tipo === "chiusura_strada" ? streetName(a) : null);
+  card.innerHTML = `
+    <div class="highlight-card-head">
+      <span class="badge badge--${tipo}">${escapeHtml(tipoLabel(tipo))}</span>
+      <span class="highlight-dates">${escapeHtml(formatRange(a.inizio || a.data, a.fine || a.data))}</span>
+    </div>
+    <h3 class="highlight-title">${escapeHtml(decodeEntities(a.titolo || ""))}</h3>
+    ${a.ora ? `<p class="highlight-place">🕐 ${escapeHtml(a.ora)}</p>` : ""}
+    ${luogo ? `<p class="highlight-place">📍 ${escapeHtml(luogo)}</p>` : ""}
+    ${a.descrizione ? `<p class="highlight-desc">${escapeHtml(decodeEntities(a.descrizione).slice(0, 140))}</p>` : ""}
+    <div class="highlight-foot">
+      ${a.fonte ? `<span class="highlight-source">${escapeHtml(t("source"))}: ${escapeHtml(a.fonte)}</span>` : ""}
+      ${a.link ? `<a class="highlight-link" href="${escapeAttr(a.link)}" target="_blank" rel="noopener">${escapeHtml(t("openSite"))}</a>` : ""}
+    </div>
+  `;
+  return card;
+}
+
+function renderListSection(el, subEl, items, emptyKey, subText) {
+  if (!el) return;
+  if (subEl) subEl.textContent = subText;
+  el.innerHTML = "";
+  if (items.length === 0) {
+    el.innerHTML = `<p class="feed-empty">${escapeHtml(t(emptyKey))}</p>`;
+    return;
+  }
+  for (const item of items) el.appendChild(renderHighlightCard(item));
 }
 
 function renderHomeFeed() {
-  const iso = state.selectedDate || isoToday();
-  const newsEl = document.getElementById("home-news");
+  const closuresEl = document.getElementById("home-closures");
   const eventsEl = document.getElementById("home-events");
-  const newsSub = document.getElementById("home-news-sub");
-  const eventsSub = document.getElementById("home-events-sub");
-  if (!newsEl || !eventsEl) return;
+  const weekEl = document.getElementById("home-week");
+  const sitesEl = document.getElementById("home-sites");
 
-  const notizie = notizieForDate(iso);
-  const eventi = eventiForDate(iso);
+  const weekLabel = formatWeekLabel();
+  const closures = closuresThisWeek();
+  const events = recentEvents();
+  const other = otherThisWeek();
 
-  newsSub.textContent = notizie.length
-    ? t("newsCount", notizie.length)
-    : t("newsEmpty");
-  eventsSub.textContent = eventi.length
-    ? t("eventsCount", eventi.length)
-    : t("eventsEmpty");
+  renderListSection(
+    closuresEl,
+    document.getElementById("home-closures-sub"),
+    closures,
+    "closuresWeekEmpty",
+    t("weekRange", weekLabel)
+  );
+  renderListSection(
+    eventsEl,
+    document.getElementById("home-events-sub"),
+    events,
+    "eventsRecentEmpty",
+    t("eventsRecentSub", events.length)
+  );
+  renderListSection(
+    weekEl,
+    document.getElementById("home-week-sub"),
+    other,
+    "weekOtherEmpty",
+    t("weekRange", weekLabel)
+  );
 
-  newsEl.innerHTML = "";
-  if (notizie.length === 0) {
-    newsEl.innerHTML = `<p class="feed-empty">${escapeHtml(t("newsTryOther"))}</p>`;
-  } else {
-    for (const n of notizie) {
-      const card = document.createElement("article");
-      card.className = "news-card";
-      const img = n.immagine || NEWS_PLACEHOLDER;
-      const title = decodeEntities(n.titolo);
-      const sum = decodeEntities(n.sommario || "");
-      card.innerHTML = `
-        <img class="news-card-img" src="${escapeAttr(img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-        <div class="news-card-body">
-          <p class="news-card-fonte">${escapeHtml(n.fonte || "")}</p>
-          <h3 class="news-card-title">${escapeHtml(title)}</h3>
-          ${sum ? `<p class="news-card-sum">${escapeHtml(sum.slice(0, 160))}${sum.length > 160 ? "…" : ""}</p>` : ""}
-          ${n.link ? `<a class="news-card-link" href="${escapeAttr(n.link)}" target="_blank" rel="noopener">${escapeHtml(t("readMore"))}</a>` : ""}
-        </div>
-      `;
-      newsEl.appendChild(card);
-    }
-  }
-
-  eventsEl.innerHTML = "";
-  if (eventi.length === 0) {
-    eventsEl.innerHTML = `<p class="feed-empty">${escapeHtml(t("eventsFallback"))}</p>`;
-  } else {
-    for (const e of eventi) {
-      const card = document.createElement("article");
-      card.className = "event-card";
-      const img = e.immagine || NEWS_PLACEHOLDER;
-      card.innerHTML = `
-        ${e.immagine ? `<img class="event-card-img" src="${escapeAttr(img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />` : ""}
-        <div class="event-card-body">
-          ${e.ora ? `<p class="event-card-time">🕐 ${escapeHtml(e.ora)}</p>` : ""}
-          <h3 class="event-card-title">${escapeHtml(decodeEntities(e.titolo))}</h3>
-          ${e.luogo ? `<p class="event-card-place">📍 ${escapeHtml(e.luogo)}</p>` : ""}
-          ${e.descrizione ? `<p class="event-card-desc">${escapeHtml(decodeEntities(e.descrizione).slice(0, 120))}</p>` : ""}
-          ${e.link ? `<a class="news-card-link" href="${escapeAttr(e.link)}" target="_blank" rel="noopener">${escapeHtml(t("info"))}</a>` : ""}
-        </div>
-      `;
-      eventsEl.appendChild(card);
+  if (sitesEl) {
+    sitesEl.innerHTML = "";
+    const siti = state.sources?.siti || [];
+    if (siti.length === 0) {
+      sitesEl.innerHTML = `<li class="feed-empty">${escapeHtml(t("sitesEmpty"))}</li>`;
+    } else {
+      for (const s of siti) {
+        const li = document.createElement("li");
+        li.innerHTML = `<a href="${escapeAttr(s.url)}" target="_blank" rel="noopener" class="site-link"><span class="site-link-icon">↗</span>${escapeHtml(s.nome)}</a>`;
+        sitesEl.appendChild(li);
+      }
     }
   }
 }
@@ -250,9 +324,7 @@ function renderMeta() {
   document.getElementById("comune-name").textContent = zona;
   const line = [];
   if (meta?.provincia && meta?.provincia !== "—") line.push(meta.provincia);
-  if (state.giorno?.meta?.aggiornato)
-    line.push(`${t("metaNews")} ${state.giorno.meta.aggiornato}`);
-  else if (meta?.aggiornato) line.push(`${t("metaAvvisi")} ${meta.aggiornato}`);
+  if (meta?.aggiornato) line.push(`${t("metaAvvisi")} ${meta.aggiornato}`);
   document.getElementById("meta-line").textContent = line.join(" · ");
 }
 
@@ -265,7 +337,6 @@ function setupHome() {
     initialIso: saved,
     onChange(iso) {
       state.selectedDate = iso;
-      renderHomeFeed();
     },
   });
 
@@ -541,9 +612,14 @@ function showError(err) {
 }
 
 async function refresh() {
-  const [data, giorno] = await Promise.all([loadData(), loadGiorno()]);
+  const [data, giorno, sources] = await Promise.all([
+    loadData(),
+    loadGiorno(),
+    loadSources(),
+  ]);
   state.data = data;
   state.giorno = giorno;
+  state.sources = sources;
   renderMeta();
   if (state.screen === "home") renderHomeFeed();
   if (state.screen === "closures" && state.selectedDate) {

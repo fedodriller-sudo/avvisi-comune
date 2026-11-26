@@ -10,6 +10,31 @@
   },
   "avvisi": [
     {
+      "id": "2026-w01",
+      "tipo": "chiusura_strada",
+      "titolo": "Via Laurin — cantiere rete gas",
+      "descrizione": "Transito limitato, deviazione segnaletica verso via dei Portici.",
+      "luogo": "Via Laurin, Bolzano",
+      "inizio": "2026-11-24",
+      "fine": "2026-11-29",
+      "fonte": "Comune di Bolzano",
+      "link": "https://www.comune.bolzano.it/informazione_bolzano/",
+      "priorita": "alta"
+    },
+    {
+      "id": "2026-w02",
+      "tipo": "evento",
+      "titolo": "Mercatino dell'Avvento in Piazza Walther",
+      "descrizione": "Stand artigianali, gastronomia e musica dal pomeriggio.",
+      "luogo": "Piazza Walther",
+      "inizio": "2026-11-28",
+      "fine": "2026-11-28",
+      "ora": "16:00",
+      "fonte": "Turismo Bolzano",
+      "link": "https://www.bolzano-bozen.it/",
+      "priorita": "normale"
+    },
+    {
       "id": "2026-001",
       "tipo": "chiusura_strada",
       "titolo": "Chiusura temporanea Via Garibaldi",
@@ -18,7 +43,7 @@
       "inizio": "2026-03-28",
       "fine": "2026-04-02",
       "fonte": "Comune",
-      "link": null,
+      "link": "https://www.comune.bolzano.it/",
       "priorita": "alta"
     },
     {

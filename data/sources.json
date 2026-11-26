@@ -22,7 +22,7 @@
   "notizie_feeds": [
     {
       "id": "suedtirolnews",
-      "enabled": true,
+      "enabled": false,
       "url": "https://www.suedtirolnews.it/feed/",
       "fonte": "Südtirol News",
       "filter_keywords": [
@@ -33,6 +33,24 @@
         "alto adige",
         "land südtirol"
       ]
+    }
+  ],
+  "siti": [
+    {
+      "nome": "Comune di Bolzano — Informazione",
+      "url": "https://www.comune.bolzano.it/informazione_bolzano/"
+    },
+    {
+      "nome": "Alto Adige — Cronaca",
+      "url": "https://www.altoadige.it/cronaca"
+    },
+    {
+      "nome": "Südtirol News",
+      "url": "https://www.suedtirolnews.it"
+    },
+    {
+      "nome": "Strade in prov. di Bolzano (Info)",
+      "url": "https://www.provincia.bz.it/it/trasporti-mobilita/strade.asp"
     }
   ],
   "feeds": [

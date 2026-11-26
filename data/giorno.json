@@ -60,19 +60,21 @@
       "descrizione": "Musica dal vivo in centro storico.",
       "luogo": "Piazza Walther, Bolzano",
       "immagine": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=640&q=80",
-      "link": null,
-      "fonte": "Calendario esempio"
+      "link": "https://www.bolzano-bozen.it/",
+      "fonte": "Turismo Bolzano"
     },
     {
       "id": "evt-bz-002",
-      "data": "2026-03-28",
+      "data": "2026-11-28",
+      "inizio": "2026-11-28",
+      "fine": "2026-11-28",
       "ora": "10:00",
       "titolo": "Mercato contadino",
       "descrizione": "Prodotti locali e street food.",
       "luogo": "Piazza delle Erbe, Bolzano",
       "immagine": "https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=640&q=80",
-      "link": null,
-      "fonte": "Calendario esempio"
+      "link": "https://www.comune.bolzano.it/",
+      "fonte": "Comune di Bolzano"
     }
   ]
 }
