@@ -7,6 +7,7 @@ import {
   initLangSwitcher,
   onLangChange,
 } from "./i18n.js";
+import { initTheme, syncThemeToggleUi } from "./theme.js";
 
 const DATA_URL = "data/avvisi.json";
 const GIORNO_URL = "data/giorno.json";
@@ -687,6 +688,7 @@ function rebuildQuickDates() {
 
 function onLanguageChanged() {
   applyStaticI18n();
+  syncThemeToggleUi(t);
   dateWheel?.refreshLocale();
   rebuildQuickDates();
   renderMeta();
@@ -702,6 +704,7 @@ function onLanguageChanged() {
 }
 
 async function init() {
+  initTheme(t);
   initLangSwitcher();
   applyStaticI18n();
   onLangChange(onLanguageChanged);
