@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "comune": "Comune di esempio",
+    "provincia": "—",
+    "aggiornato": "2026-03-26",
+    "nota": "Dati dimostrativi — sostituisci con avvisi reali del tuo territorio."
+  },
+  "avvisi": [
+    {
+      "id": "2026-001",
+      "tipo": "chiusura_strada",
+      "titolo": "Chiusura temporanea Via Garibaldi",
+      "descrizione": "Per lavori alla rete idrica, transito vietato ai veicoli. Pedoni e residenti con pass agevoleato.",
+      "luogo": "Via Garibaldi, tratto tra piazza Duomo e via Mazzini",
+      "inizio": "2026-03-28",
+      "fine": "2026-04-02",
+      "fonte": "Comune",
+      "link": null,
+      "priorita": "alta"
+    },
+    {
+      "id": "2026-002",
+      "tipo": "manifesto",
+      "titolo": "Manifestazione culturale — mercatino di primavera",
+      "descrizione": "Affissione manifesti autorizzata dal 20/3 al 5/4. Area consentita: centro storico.",
+      "luogo": "Centro storico",
+      "inizio": "2026-03-20",
+      "fine": "2026-04-05",
+      "fonte": "Comune — Ufficio affissioni",
+      "link": null,
+      "priorita": "normale"
+    },
+    {
+      "id": "2026-003",
+      "tipo": "lavori",
+      "titolo": "Ripavimentazione corso Italia",
+      "descrizione": "Cantiere attivo ore 7:00–19:00. Possibili deviazioni bus linea 3 e 7.",
+      "luogo": "Corso Italia",
+      "inizio": "2026-03-15",
+      "fine": "2026-05-30",
+      "fonte": "Comune — LL.PP.",
+      "link": null,
+      "priorita": "normale"
+    },
+    {
+      "id": "2026-004",
+      "tipo": "ordinanza",
+      "titolo": "Divieto di sosta notturno",
+      "descrizione": "Ordinanza n. 42/2026: divieto di sosta dalle 22:00 alle 6:00 per raccolta mezzi pesanti.",
+      "luogo": "Zona mercato (via Verdi, via Rossi)",
+      "inizio": "2026-03-25",
+      "fine": "2026-03-27",
+      "fonte": "Polizia locale",
+      "link": null,
+      "priorita": "alta"
+    }
+  ]
+}

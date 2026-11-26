@@ -1,0 +1,19 @@
+{
+  "name": "Avvisi Comune",
+  "short_name": "Avvisi",
+  "description": "Manifesti, chiusure strade e ordinanze locali",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f1419",
+  "theme_color": "#1a6b4a",
+  "orientation": "portrait",
+  "lang": "it",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
