@@ -23,8 +23,13 @@ if [[ -z "$GH" ]] || ! command -v "$GH" >/dev/null 2>&1; then
 fi
 
 if ! "$GH" auth status >/dev/null 2>&1; then
-  echo "Accedi a GitHub:"
-  "$GH" auth login --hostname github.com --git-protocol https --web
+  echo "Accedi a GitHub (serve scope workflow per .github/workflows):"
+  "$GH" auth login --hostname github.com --git-protocol https --web --scopes "repo,workflow"
+else
+  if ! "$GH" auth status 2>&1 | grep -q "workflow"; then
+    echo "Aggiungo permesso workflow al token (necessario per GitHub Actions)..."
+    "$GH" auth refresh -h github.com -s workflow
+  fi
 fi
 
 NAME="${1:-avvisi-comune}"
