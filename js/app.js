@@ -1,4 +1,12 @@
 import { mountDateWheel } from "./date-wheel.js";
+import {
+  t,
+  tipoLabel,
+  getDateLocale,
+  applyStaticI18n,
+  initLangSwitcher,
+  onLangChange,
+} from "./i18n.js";
 
 const DATA_URL = "data/avvisi.json";
 const GIORNO_URL = "data/giorno.json";
@@ -9,16 +17,6 @@ const NEWS_PLACEHOLDER =
   );
 const MANY_CLOSURES = 4;
 const STORAGE_DATE = "avvisi-selected-date";
-
-const TIPO_LABEL = {
-  tutti: "Tutti",
-  chiusura_strada: "Chiusure strade",
-  manifesto: "Manifesti",
-  lavori: "Lavori",
-  ordinanza: "Ordinanze",
-  evento: "Eventi",
-  altro: "Altro",
-};
 
 const TIPO_ORDER = [
   "chiusura_strada",
@@ -86,7 +84,7 @@ function closuresForDate(dateIso) {
 function formatDateLong(dateIso) {
   const d = parseDay(dateIso);
   if (!d) return dateIso;
-  return d.toLocaleDateString("it-IT", {
+  return d.toLocaleDateString(getDateLocale(), {
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -97,11 +95,11 @@ function formatDateLong(dateIso) {
 function formatRange(inizio, fine) {
   const opts = { day: "numeric", month: "short", year: "numeric" };
   const f = (iso) =>
-    iso ? parseDay(iso).toLocaleDateString("it-IT", opts) : "—";
-  if (!inizio && !fine) return "Periodo non indicato";
-  if (inizio && fine) return `${f(inizio)} → ${f(fine)}`;
-  if (inizio) return `Da ${f(inizio)}`;
-  return `Fino al ${f(fine)}`;
+    iso ? parseDay(iso).toLocaleDateString(getDateLocale(), opts) : "—";
+  if (!inizio && !fine) return t("periodUnknown");
+  if (inizio && fine) return t("periodRange", f(inizio), f(fine));
+  if (inizio) return t("periodFrom", f(inizio));
+  return t("periodUntil", f(fine));
 }
 
 async function loadData() {
@@ -146,7 +144,7 @@ function eventiForDate(iso) {
       ora: a.ora || null,
       immagine: a.immagine || null,
       link: a.link,
-      fonte: a.fonte || "Avviso comunale",
+      fonte: a.fonte || t("avvisoFonte"),
     }));
   const seen = new Set();
   const merged = [];
@@ -171,15 +169,15 @@ function renderHomeFeed() {
   const eventi = eventiForDate(iso);
 
   newsSub.textContent = notizie.length
-    ? `${notizie.length} articol${notizie.length === 1 ? "o" : "i"} — fonti locali`
-    : "Nessuna notizia sincronizzata per questa data.";
+    ? t("newsCount", notizie.length)
+    : t("newsEmpty");
   eventsSub.textContent = eventi.length
-    ? `${eventi.length} in programma`
-    : "Nessun evento in calendario per questa data.";
+    ? t("eventsCount", eventi.length)
+    : t("eventsEmpty");
 
   newsEl.innerHTML = "";
   if (notizie.length === 0) {
-    newsEl.innerHTML = `<p class="feed-empty">Prova un’altra data o aggiorna i dati ↻</p>`;
+    newsEl.innerHTML = `<p class="feed-empty">${escapeHtml(t("newsTryOther"))}</p>`;
   } else {
     for (const n of notizie) {
       const card = document.createElement("article");
@@ -193,7 +191,7 @@ function renderHomeFeed() {
           <p class="news-card-fonte">${escapeHtml(n.fonte || "")}</p>
           <h3 class="news-card-title">${escapeHtml(title)}</h3>
           ${sum ? `<p class="news-card-sum">${escapeHtml(sum.slice(0, 160))}${sum.length > 160 ? "…" : ""}</p>` : ""}
-          ${n.link ? `<a class="news-card-link" href="${escapeAttr(n.link)}" target="_blank" rel="noopener">Leggi</a>` : ""}
+          ${n.link ? `<a class="news-card-link" href="${escapeAttr(n.link)}" target="_blank" rel="noopener">${escapeHtml(t("readMore"))}</a>` : ""}
         </div>
       `;
       newsEl.appendChild(card);
@@ -202,7 +200,7 @@ function renderHomeFeed() {
 
   eventsEl.innerHTML = "";
   if (eventi.length === 0) {
-    eventsEl.innerHTML = `<p class="feed-empty">Controlla anche gli avvisi comunali qui sotto.</p>`;
+    eventsEl.innerHTML = `<p class="feed-empty">${escapeHtml(t("eventsFallback"))}</p>`;
   } else {
     for (const e of eventi) {
       const card = document.createElement("article");
@@ -215,7 +213,7 @@ function renderHomeFeed() {
           <h3 class="event-card-title">${escapeHtml(decodeEntities(e.titolo))}</h3>
           ${e.luogo ? `<p class="event-card-place">📍 ${escapeHtml(e.luogo)}</p>` : ""}
           ${e.descrizione ? `<p class="event-card-desc">${escapeHtml(decodeEntities(e.descrizione).slice(0, 120))}</p>` : ""}
-          ${e.link ? `<a class="news-card-link" href="${escapeAttr(e.link)}" target="_blank" rel="noopener">Info</a>` : ""}
+          ${e.link ? `<a class="news-card-link" href="${escapeAttr(e.link)}" target="_blank" rel="noopener">${escapeHtml(t("info"))}</a>` : ""}
         </div>
       `;
       eventsEl.appendChild(card);
@@ -252,8 +250,9 @@ function renderMeta() {
   document.getElementById("comune-name").textContent = zona;
   const line = [];
   if (meta?.provincia && meta?.provincia !== "—") line.push(meta.provincia);
-  if (state.giorno?.meta?.aggiornato) line.push(`Notizie ${state.giorno.meta.aggiornato}`);
-  else if (meta?.aggiornato) line.push(`Avvisi ${meta.aggiornato}`);
+  if (state.giorno?.meta?.aggiornato)
+    line.push(`${t("metaNews")} ${state.giorno.meta.aggiornato}`);
+  else if (meta?.aggiornato) line.push(`${t("metaAvvisi")} ${meta.aggiornato}`);
   document.getElementById("meta-line").textContent = line.join(" · ");
 }
 
@@ -270,31 +269,7 @@ function setupHome() {
     },
   });
 
-  const quick = document.getElementById("quick-dates");
-  quick.innerHTML = "";
-  const today = parseDay(isoToday());
-  const labels = [
-    { off: 0, label: "Oggi" },
-    { off: 1, label: "Domani" },
-    { off: 2, label: "Dopodomani" },
-  ];
-  for (const { off, label } of labels) {
-    const dt = new Date(today);
-    dt.setDate(dt.getDate() + off);
-    const iso =
-      `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "chip";
-    btn.textContent = label;
-    btn.addEventListener("click", () => {
-      dateWheel?.setIso(iso);
-      state.selectedDate = iso;
-      renderHomeFeed();
-    });
-    quick.appendChild(btn);
-  }
-
+  rebuildQuickDates();
   renderHomeFeed();
 }
 
@@ -346,7 +321,7 @@ function renderSectionFilters() {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "chip" + (state.section === id ? " chip--active" : "");
-    const label = TIPO_LABEL[id] || id;
+    const label = tipoLabel(id) || id;
     btn.textContent = id === "tutti" ? `${label} (${count})` : `${label} ${count}`;
     btn.setAttribute("role", "tab");
     btn.setAttribute("aria-selected", state.section === id ? "true" : "false");
@@ -456,22 +431,21 @@ function buildCard(a) {
 
   const card = document.createElement("article");
   card.className = "card" + (a.priorita === "alta" ? " card--priorita-alta" : "");
-  const label = TIPO_LABEL[tipo] || tipo;
   const luogo =
     a.luogo ||
     (tipo === "chiusura_strada" ? streetName(a) : null);
 
   card.innerHTML = `
     <div class="card-head">
-      <span class="badge badge--${tipo}">${escapeHtml(label)}</span>
+      <span class="badge badge--${tipo}">${escapeHtml(tipoLabel(tipo))}</span>
     </div>
     ${luogo ? `<p class="card-street">${tipo === "chiusura_strada" ? "📍" : "📌"} ${escapeHtml(luogo)}</p>` : ""}
     <h2 class="card-title">${escapeHtml(a.titolo)}</h2>
     ${a.descrizione ? `<p class="card-desc">${escapeHtml(a.descrizione)}</p>` : ""}
     <div class="card-meta">
       <span class="dates">🗓 ${formatRange(a.inizio, a.fine)}</span>
-      ${a.fonte ? `<span>Fonte: ${escapeHtml(a.fonte)}</span>` : ""}
-      ${a.link ? `<a href="${escapeAttr(a.link)}" target="_blank" rel="noopener">Dettaglio</a>` : ""}
+        ${a.fonte ? `<span>${escapeHtml(t("source"))}: ${escapeHtml(a.fonte)}</span>` : ""}
+        ${a.link ? `<a href="${escapeAttr(a.link)}" target="_blank" rel="noopener">${escapeHtml(t("detail"))}</a>` : ""}
     </div>
   `;
   return card;
@@ -488,7 +462,7 @@ function renderDayList() {
   if (allDay.length === 0) {
     countLine.textContent = "";
     empty.classList.remove("hidden");
-    empty.textContent = "Nessun avviso in questa data.";
+    empty.textContent = t("emptyDay");
     return;
   }
 
@@ -508,7 +482,7 @@ function renderDayList() {
     if (state.section === "tutti") {
       const h = document.createElement("h2");
       h.className = "section-heading";
-      h.textContent = `${TIPO_LABEL[tipo] || tipo} (${group.length})`;
+      h.textContent = `${tipoLabel(tipo) || tipo} (${group.length})`;
       list.appendChild(h);
     }
 
@@ -531,18 +505,20 @@ function renderDayList() {
 
   if (state.section === "tutti") {
     countLine.textContent = closuresHidden
-      ? `${shown} avvisi (chiusure filtrate per strada)`
-      : `${shown} avvisi in totale`;
+      ? t("countFiltered", shown)
+      : t("countAll", shown);
   } else {
-    countLine.textContent = `${shown} ${TIPO_LABEL[state.section]?.toLowerCase() || "avvisi"}`;
+    countLine.textContent = t(
+      "countSection",
+      shown,
+      tipoLabel(state.section).toLowerCase()
+    );
   }
 
   if (shown === 0) {
     empty.classList.remove("hidden");
     empty.textContent =
-      totalInSection === 0
-        ? "Nessun avviso in questa sezione."
-        : "Nessuna chiusura per le strade selezionate — prova «Mostra tutte le strade».";
+      totalInSection === 0 ? t("emptySectionOnly") : t("emptyStreetFilter");
   } else {
     empty.classList.add("hidden");
   }
@@ -556,7 +532,7 @@ function showError(err) {
     if (card && !card.querySelector(".error-msg")) {
       const p = document.createElement("p");
       p.className = "error-msg card-desc";
-      p.textContent = `Errore caricamento: ${err.message}`;
+      p.textContent = `${t("loadError")}: ${err.message}`;
       card.appendChild(p);
     }
     return;
@@ -577,7 +553,55 @@ async function refresh() {
   }
 }
 
+function rebuildQuickDates() {
+  const quick = document.getElementById("quick-dates");
+  if (!quick) return;
+  quick.innerHTML = "";
+  const today = parseDay(isoToday());
+  const labels = [
+    { off: 0, label: t("quickToday") },
+    { off: 1, label: t("quickTomorrow") },
+    { off: 2, label: t("quickDayAfter") },
+  ];
+  for (const { off, label } of labels) {
+    const dt = new Date(today);
+    dt.setDate(dt.getDate() + off);
+    const iso =
+      `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip";
+    btn.textContent = label;
+    btn.addEventListener("click", () => {
+      dateWheel?.setIso(iso);
+      state.selectedDate = iso;
+      renderHomeFeed();
+    });
+    quick.appendChild(btn);
+  }
+}
+
+function onLanguageChanged() {
+  applyStaticI18n();
+  dateWheel?.refreshLocale();
+  rebuildQuickDates();
+  renderMeta();
+  renderHomeFeed();
+  if (state.screen === "closures" && state.selectedDate) {
+    renderSectionFilters();
+    renderStreetFilter();
+    renderDayList();
+    document.getElementById("closures-date-line").textContent = formatDateLong(
+      state.selectedDate
+    );
+  }
+}
+
 async function init() {
+  initLangSwitcher();
+  applyStaticI18n();
+  onLangChange(onLanguageChanged);
+
   setupHome();
 
   document.getElementById("btn-confirm-date").addEventListener("click", confirmDate);

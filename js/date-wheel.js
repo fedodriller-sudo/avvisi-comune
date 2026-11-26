@@ -1,17 +1,4 @@
-const MONTHS_IT = [
-  "Gennaio",
-  "Febbraio",
-  "Marzo",
-  "Aprile",
-  "Maggio",
-  "Giugno",
-  "Luglio",
-  "Agosto",
-  "Settembre",
-  "Ottobre",
-  "Novembre",
-  "Dicembre",
-];
+import { getDateLocale, getMonthNames } from "./i18n.js";
 
 const ITEM_H = 46;
 
@@ -103,7 +90,7 @@ export function mountDateWheel(root, { initialIso, onChange }) {
     const preview = document.getElementById("date-preview");
     if (preview) {
       const dt = new Date(y, m, d);
-      preview.textContent = dt.toLocaleDateString("it-IT", {
+      preview.textContent = dt.toLocaleDateString(getDateLocale(), {
         weekday: "long",
         day: "numeric",
         month: "long",
@@ -132,7 +119,7 @@ export function mountDateWheel(root, { initialIso, onChange }) {
     const list = lists.month;
     list.innerHTML = "";
     list.appendChild(spacer());
-    MONTHS_IT.forEach((name, i) => list.appendChild(item(i, name)));
+    getMonthNames().forEach((name, i) => list.appendChild(item(i, name)));
     list.appendChild(spacer());
     scrollToValue(list, m);
   }
@@ -209,6 +196,10 @@ export function mountDateWheel(root, { initialIso, onChange }) {
       scrollToValue(lists.month, m);
       scrollToValue(lists.day, d);
       picking = false;
+      emit();
+    },
+    refreshLocale() {
+      fillMonths();
       emit();
     },
   };

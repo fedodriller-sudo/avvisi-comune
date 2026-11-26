@@ -1,4 +1,4 @@
-const CACHE = "avvisi-v5";
+const CACHE = "avvisi-v6";
 const SHELL = ["./manifest.webmanifest", "./icons/icon.svg"];
 
 self.addEventListener("install", (e) => {
