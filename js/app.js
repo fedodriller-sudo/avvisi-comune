@@ -12,6 +12,25 @@ const DATA_URL = "data/avvisi.json";
 const GIORNO_URL = "data/giorno.json";
 const SOURCES_URL = "data/sources.json";
 const MANY_CLOSURES = 4;
+
+const DEFAULT_IMAGES = {
+  chiusura_strada:
+    "https://images.unsplash.com/photo-1581094794350-790d7554d0ba?w=640&q=80",
+  evento:
+    "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=640&q=80",
+  manifesto:
+    "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=640&q=80",
+  lavori:
+    "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=640&q=80",
+  ordinanza:
+    "https://images.unsplash.com/photo-1544628665-a794a1e71247?w=640&q=80",
+  altro:
+    "https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=640&q=80",
+};
+
+function imageFor(a) {
+  return a.immagine || DEFAULT_IMAGES[a.tipo] || DEFAULT_IMAGES.altro;
+}
 const STORAGE_DATE = "avvisi-selected-date";
 
 const TIPO_ORDER = [
@@ -216,10 +235,13 @@ function formatWeekLabel() {
 
 function renderHighlightCard(a) {
   const card = document.createElement("article");
-  card.className = "highlight-card";
   const tipo = a.tipo || "altro";
   const luogo = a.luogo || (tipo === "chiusura_strada" ? streetName(a) : null);
+  const img = imageFor(a);
+  card.className = "highlight-card highlight-card--photo";
   card.innerHTML = `
+    <img class="highlight-img" src="${escapeAttr(img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+  <div class="highlight-body">
     <div class="highlight-card-head">
       <span class="badge badge--${tipo}">${escapeHtml(tipoLabel(tipo))}</span>
       <span class="highlight-dates">${escapeHtml(formatRange(a.inizio || a.data, a.fine || a.data))}</span>
@@ -232,6 +254,7 @@ function renderHighlightCard(a) {
       ${a.fonte ? `<span class="highlight-source">${escapeHtml(t("source"))}: ${escapeHtml(a.fonte)}</span>` : ""}
       ${a.link ? `<a class="highlight-link" href="${escapeAttr(a.link)}" target="_blank" rel="noopener">${escapeHtml(t("openSite"))}</a>` : ""}
     </div>
+  </div>
   `;
   return card;
 }
@@ -506,7 +529,11 @@ function buildCard(a) {
     a.luogo ||
     (tipo === "chiusura_strada" ? streetName(a) : null);
 
+  const img = imageFor(a);
+  card.className += " card--photo";
   card.innerHTML = `
+    <img class="card-photo" src="${escapeAttr(img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    <div class="card-body-inner">
     <div class="card-head">
       <span class="badge badge--${tipo}">${escapeHtml(tipoLabel(tipo))}</span>
     </div>
@@ -517,6 +544,7 @@ function buildCard(a) {
       <span class="dates">🗓 ${formatRange(a.inizio, a.fine)}</span>
         ${a.fonte ? `<span>${escapeHtml(t("source"))}: ${escapeHtml(a.fonte)}</span>` : ""}
         ${a.link ? `<a href="${escapeAttr(a.link)}" target="_blank" rel="noopener">${escapeHtml(t("detail"))}</a>` : ""}
+    </div>
     </div>
   `;
   return card;

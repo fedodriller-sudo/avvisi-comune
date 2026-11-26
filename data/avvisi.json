@@ -19,6 +19,7 @@
       "fine": "2026-11-29",
       "fonte": "Comune di Bolzano",
       "link": "https://www.comune.bolzano.it/informazione_bolzano/",
+      "immagine": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=640&q=80",
       "priorita": "alta"
     },
     {
@@ -32,6 +33,7 @@
       "ora": "16:00",
       "fonte": "Turismo Bolzano",
       "link": "https://www.bolzano-bozen.it/",
+      "immagine": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=640&q=80",
       "priorita": "normale"
     },
     {

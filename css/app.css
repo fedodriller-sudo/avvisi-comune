@@ -672,6 +672,41 @@ body {
   padding: 0.85rem 0.95rem;
 }
 
+.highlight-card--photo {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.highlight-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--surface2);
+}
+
+.highlight-body {
+  padding: 0.85rem 0.95rem;
+}
+
+.card--photo {
+  padding: 0;
+  overflow: hidden;
+}
+
+.card-photo {
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  object-fit: cover;
+  display: block;
+  background: var(--surface2);
+}
+
+.card-body-inner {
+  padding: 1rem;
+}
+
 .highlight-card-head {
   display: flex;
   flex-wrap: wrap;
