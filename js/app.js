@@ -1,3 +1,5 @@
+import { mountDateWheel } from "./date-wheel.js";
+
 const DATA_URL = "data/avvisi.json";
 const MANY_CLOSURES = 4;
 const STORAGE_DATE = "avvisi-selected-date";
@@ -28,6 +30,8 @@ let state = {
   section: "tutti",
   streetFilter: null,
 };
+
+let dateWheel = null;
 
 function isoToday() {
   const t = new Date();
@@ -132,10 +136,16 @@ function renderMeta() {
 }
 
 function setupHome() {
-  const input = document.getElementById("input-date");
   const saved = sessionStorage.getItem(STORAGE_DATE) || isoToday();
-  input.value = saved;
   state.selectedDate = saved;
+
+  const wheelRoot = document.getElementById("date-wheel");
+  dateWheel = mountDateWheel(wheelRoot, {
+    initialIso: saved,
+    onChange(iso) {
+      state.selectedDate = iso;
+    },
+  });
 
   const quick = document.getElementById("quick-dates");
   quick.innerHTML = "";
@@ -155,20 +165,15 @@ function setupHome() {
     btn.className = "chip";
     btn.textContent = label;
     btn.addEventListener("click", () => {
-      input.value = iso;
+      dateWheel?.setIso(iso);
       state.selectedDate = iso;
     });
     quick.appendChild(btn);
   }
-
-  input.addEventListener("change", () => {
-    state.selectedDate = input.value;
-  });
 }
 
 function confirmDate() {
-  const input = document.getElementById("input-date");
-  const iso = input.value;
+  const iso = dateWheel?.getIso() || state.selectedDate;
   if (!iso) return;
   state.selectedDate = iso;
   state.section = "tutti";
@@ -449,8 +454,7 @@ async function init() {
   document.getElementById("btn-confirm-date").addEventListener("click", confirmDate);
   document.getElementById("btn-change-date").addEventListener("click", () => {
     showScreen("home");
-    const input = document.getElementById("input-date");
-    if (state.selectedDate) input.value = state.selectedDate;
+    if (state.selectedDate) dateWheel?.setIso(state.selectedDate);
   });
   document.getElementById("btn-streets-all").addEventListener("click", showAllStreets);
 

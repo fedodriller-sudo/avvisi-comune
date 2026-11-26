@@ -237,6 +237,12 @@ body {
   margin-top: 0.5rem;
 }
 
+.home-card--date {
+  background: linear-gradient(165deg, #1e2834 0%, #151b24 55%, #121820 100%);
+  border-color: #2d3d4f;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
 .home-title {
   margin: 0 0 0.35rem;
   font-size: 1.2rem;
@@ -255,16 +261,110 @@ body {
   margin-bottom: 0.35rem;
 }
 
-.input-date {
-  width: 100%;
-  font: inherit;
-  font-size: 1.1rem;
-  padding: 0.65rem 0.75rem;
-  border-radius: 10px;
+.date-wheel-wrap {
+  margin: 0.5rem 0 0.75rem;
+}
+
+.date-wheel-labels {
+  display: grid;
+  grid-template-columns: 0.85fr 1.3fr 1fr;
+  gap: 0.25rem;
+  padding: 0 0.25rem 0.4rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-align: center;
+}
+
+.date-wheel-frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.85fr 1.3fr 1fr;
+  gap: 0.35rem;
+  height: 230px;
+  border-radius: 16px;
+  background: rgba(8, 12, 16, 0.55);
   border: 1px solid var(--surface2);
-  background: var(--bg);
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 14%,
+    #000 86%,
+    transparent 100%
+  );
+}
+
+.date-wheel-highlight {
+  position: absolute;
+  left: 0.35rem;
+  right: 0.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 46px;
+  border-radius: 10px;
+  border: 1px solid rgba(45, 159, 111, 0.45);
+  background: rgba(26, 107, 74, 0.18);
+  pointer-events: none;
+  z-index: 0;
+  box-shadow: inset 0 0 20px rgba(45, 159, 111, 0.08);
+}
+
+.wheel {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  z-index: 1;
+}
+
+.wheel::-webkit-scrollbar {
+  display: none;
+}
+
+.wheel-spacer {
+  height: 92px;
+  scroll-snap-align: none;
+  pointer-events: none;
+}
+
+.wheel-item {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 0.15s ease, transform 0.15s ease;
+  padding: 0 0.25rem;
+  text-align: center;
+}
+
+.wheel--month .wheel-item {
+  font-size: 0.88rem;
+}
+
+.wheel-item:active {
   color: var(--text);
-  margin-bottom: 0.75rem;
+}
+
+.date-preview {
+  text-align: center;
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #b8f0d5;
+  text-transform: capitalize;
+  line-height: 1.35;
+  min-height: 2.6em;
 }
 
 .quick-dates {
