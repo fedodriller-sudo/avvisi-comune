@@ -7,32 +7,81 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Avvisi">
   <title>Avvisi Comune</title>
+  <script>
+    (function () {
+      var h = location.hostname;
+      if (h !== "localhost" && h !== "127.0.0.1" && !h.startsWith("192.168.")) return;
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          regs.forEach(function (r) { r.unregister(); });
+        });
+      }
+      if (window.caches) {
+        caches.keys().then(function (keys) {
+          keys.forEach(function (k) { caches.delete(k); });
+        });
+      }
+    })();
+  </script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
   <div id="app">
-    <header class="header">
-      <div class="header-top">
+    <!-- Schermata 1: scelta data -->
+    <section id="screen-home" class="screen screen--active" aria-labelledby="home-title">
+      <header class="header">
         <h1 class="comune-name" id="comune-name">Avvisi Comune</h1>
-        <button type="button" class="btn-icon" id="btn-refresh" title="Aggiorna elenco" aria-label="Aggiorna">↻</button>
+        <p class="meta-line" id="meta-line"></p>
+      </header>
+
+      <div class="home-card">
+        <h2 id="home-title" class="home-title">Che giorno ti interessa?</h2>
+        <p class="home-sub">Manifesti, chiusure strade, lavori, ordinanze ed eventi validi in quel giorno.</p>
+
+        <label class="field-label" for="input-date">Data</label>
+        <input type="date" id="input-date" class="input-date" />
+
+        <div class="quick-dates" id="quick-dates" aria-label="Scorciatoie data"></div>
+
+        <button type="button" class="btn-primary" id="btn-confirm-date">
+          Mostra avvisi
+        </button>
       </div>
-      <p class="meta-line" id="meta-line"></p>
-    </header>
 
-    <div class="filters" id="filters" role="tablist" aria-label="Filtra per tipo"></div>
+      <footer class="footer footer--home">
+        <button type="button" class="btn-text" id="btn-refresh">Aggiorna dati ↻</button>
+      </footer>
+    </section>
 
-    <section class="banner banner--hidden" id="banner-attivi" aria-live="polite"></section>
+    <!-- Schermata 2: avvisi del giorno -->
+    <section id="screen-closures" class="screen" aria-labelledby="closures-title" hidden>
+      <header class="header header--closures">
+        <button type="button" class="btn-back" id="btn-change-date" aria-label="Cambia data">‹ Data</button>
+        <div class="header-closures-main">
+          <h1 class="closures-title" id="closures-title">Avvisi del giorno</h1>
+          <p class="closures-date-line" id="closures-date-line"></p>
+        </div>
+        <button type="button" class="btn-icon" id="btn-refresh-closures" title="Aggiorna" aria-label="Aggiorna">↻</button>
+      </header>
 
-    <main class="list" id="list" aria-live="polite"></main>
+      <div class="filters" id="section-filters" role="tablist" aria-label="Sezione"></div>
 
-    <p class="empty hidden" id="empty">Nessun avviso per questo filtro.</p>
+      <section class="street-filter street-filter--hidden" id="street-filter" aria-labelledby="street-filter-label">
+        <p id="street-filter-label" class="street-filter-hint">
+          Sono molte chiusure — puoi restringere a una o più strade:
+        </p>
+        <div class="street-chips" id="street-chips" role="group" aria-label="Filtra per strada"></div>
+        <button type="button" class="btn-text" id="btn-streets-all">Mostra tutte le strade</button>
+      </section>
 
-    <footer class="footer">
-      <p>Fonte: file <code>data/avvisi.json</code> su GitHub — Pull request benvenute.</p>
-    </footer>
+      <p class="count-line" id="count-line" aria-live="polite"></p>
+
+      <main class="list" id="list" aria-live="polite"></main>
+      <p class="empty hidden" id="empty">Nessun avviso in questa data per la sezione selezionata.</p>
+    </section>
   </div>
-  <script src="js/app.js" type="module"></script>
+  <script src="js/app.js?v=3" type="module"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
-const CACHE = "avvisi-v1";
-const ASSETS = ["./", "./index.html", "./css/app.css", "./js/app.js", "./manifest.webmanifest", "./icons/icon.svg"];
+const CACHE = "avvisi-v3";
+const SHELL = ["./manifest.webmanifest", "./icons/icon.svg"];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));
   self.skipWaiting();
 });
 
@@ -15,7 +15,13 @@ self.addEventListener("activate", (e) => {
   self.clients.claim();
 });
 
+function isAppShell(url) {
+  return /\.(html|js|css)(\?|$)/.test(url) || url.endsWith("/") || url.endsWith("/index.html");
+}
+
 self.addEventListener("fetch", (e) => {
+  if (e.request.method !== "GET") return;
+
   if (e.request.url.includes("/data/avvisi.json")) {
     e.respondWith(
       fetch(e.request)
@@ -28,6 +34,19 @@ self.addEventListener("fetch", (e) => {
     );
     return;
   }
-  if (e.request.method !== "GET") return;
+
+  if (isAppShell(e.request.url)) {
+    e.respondWith(
+      fetch(e.request)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, copy));
+          return res;
+        })
+        .catch(() => caches.match(e.request))
+    );
+    return;
+  }
+
   e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request)));
 });
