@@ -1,6 +1,6 @@
 {
-  "comune": "Comune di esempio",
-  "provincia": "—",
+  "comune": "Bolzano / Bozen",
+  "provincia": "BZ",
   "synced_max_age_days": 120,
   "default_tipo": "altro",
   "tipo_keywords": {
@@ -19,6 +19,22 @@
     "ordinanza": ["ordinanza", "divieto", "sosta"],
     "evento": ["evento", "manifestazione", "mercatino", "sagra"]
   },
+  "notizie_feeds": [
+    {
+      "id": "suedtirolnews",
+      "enabled": true,
+      "url": "https://www.suedtirolnews.it/feed/",
+      "fonte": "Südtirol News",
+      "filter_keywords": [
+        "bolzano",
+        "bozen",
+        "südtirol",
+        "sudtirolo",
+        "alto adige",
+        "land südtirol"
+      ]
+    }
+  ],
   "feeds": [
     {
       "id": "esempio-albo",

@@ -24,17 +24,19 @@ jobs:
           python-version: "3.12"
 
       - name: Scarica feed e aggiorna JSON
-        run: python3 scripts/sync_avvisi.py
+        run: |
+          python3 scripts/sync_avvisi.py
+          python3 scripts/sync_giorno.py
         continue-on-error: true
 
       - name: Commit e push se cambia qualcosa
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- data/avvisi.json; then
-            echo "Nessuna modifica a avvisi.json"
+          if git diff --quiet -- data/avvisi.json data/giorno.json; then
+            echo "Nessuna modifica JSON"
             exit 0
           fi
-          git add data/avvisi.json
-          git commit -m "Sync avvisi automatico ($(date -u +%Y-%m-%d))"
+          git add data/avvisi.json data/giorno.json
+          git commit -m "Sync avvisi e giorno Bolzano ($(date -u +%Y-%m-%d))"
           git push

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "comune": "Comune di esempio",
-    "provincia": "—",
+    "comune": "Bolzano / Bozen",
+    "provincia": "BZ",
     "aggiornato": "2026-11-26",
     "nota": "Nessun feed attivo: imposta enabled:true in data/sources.json oppure aggiungi avvisi a mano.",
     "sync_ultimo": "2026-11-26T15:11:34Z",

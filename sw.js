@@ -1,4 +1,4 @@
-const CACHE = "avvisi-v4";
+const CACHE = "avvisi-v5";
 const SHELL = ["./manifest.webmanifest", "./icons/icon.svg"];
 
 self.addEventListener("install", (e) => {
@@ -22,7 +22,7 @@ function isAppShell(url) {
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
 
-  if (e.request.url.includes("/data/avvisi.json")) {
+  if (e.request.url.includes("/data/avvisi.json") || e.request.url.includes("/data/giorno.json")) {
     e.respondWith(
       fetch(e.request)
         .then((res) => {
