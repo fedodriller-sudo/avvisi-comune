@@ -2,8 +2,11 @@
   "meta": {
     "comune": "Comune di esempio",
     "provincia": "—",
-    "aggiornato": "2026-03-26",
-    "nota": "Dati dimostrativi — sostituisci con avvisi reali del tuo territorio."
+    "aggiornato": "2026-11-26",
+    "nota": "Nessun feed attivo: imposta enabled:true in data/sources.json oppure aggiungi avvisi a mano.",
+    "sync_ultimo": "2026-11-26T15:11:34Z",
+    "sync_feed_attivi": 0,
+    "sync_errori": null
   },
   "avvisi": [
     {
@@ -15,6 +18,18 @@
       "inizio": "2026-03-28",
       "fine": "2026-04-02",
       "fonte": "Comune",
+      "link": null,
+      "priorita": "alta"
+    },
+    {
+      "id": "2026-004",
+      "tipo": "ordinanza",
+      "titolo": "Divieto di sosta notturno",
+      "descrizione": "Ordinanza n. 42/2026: divieto di sosta dalle 22:00 alle 6:00 per raccolta mezzi pesanti.",
+      "luogo": "Zona mercato (via Verdi, via Rossi)",
+      "inizio": "2026-03-25",
+      "fine": "2026-03-27",
+      "fonte": "Polizia locale",
       "link": null,
       "priorita": "alta"
     },
@@ -41,18 +56,6 @@
       "fonte": "Comune — LL.PP.",
       "link": null,
       "priorita": "normale"
-    },
-    {
-      "id": "2026-004",
-      "tipo": "ordinanza",
-      "titolo": "Divieto di sosta notturno",
-      "descrizione": "Ordinanza n. 42/2026: divieto di sosta dalle 22:00 alle 6:00 per raccolta mezzi pesanti.",
-      "luogo": "Zona mercato (via Verdi, via Rossi)",
-      "inizio": "2026-03-25",
-      "fine": "2026-03-27",
-      "fonte": "Polizia locale",
-      "link": null,
-      "priorita": "alta"
     }
   ]
 }

@@ -58,8 +58,45 @@ git remote add origin git@github.com:TUO_UTENTE/avvisi-comune.git
 git push -u origin main
 ```
 
+## Aggiornamento automatico
+
+1. **GitHub Actions** — il workflow `sync-avvisi.yml` gira **ogni giorno** (e su richiesta da *Actions → Sync avvisi → Run workflow*).
+2. Legge gli **RSS** in `data/sources.json`, classifica titoli (chiusure, manifesti, …) e aggiorna `data/avvisi.json`.
+3. Se il file cambia, fa **commit + push** → parte il deploy Pages e il sito si aggiorna.
+
+### Attivare le fonti del tuo comune
+
+Modifica `data/sources.json`:
+
+```json
+{
+  "comune": "Nome del tuo comune",
+  "feeds": [
+    {
+      "id": "albo-comune",
+      "enabled": true,
+      "url": "URL_RSS_ALBO_PRETORIO",
+      "fonte": "Albo pretorio"
+    }
+  ]
+}
+```
+
+Cerca sul sito del comune **RSS**, **albo pretorio**, **avvisi** o **ufficio stampa**. Aggiungi più `feeds` se ne trovi (viabilità, provincia, ANAS).
+
+Gli avvisi inseriti **a mano** in `avvisi.json` (senza `origine: "feed"`) non vengono cancellati dalla sync.
+
+Prova in locale:
+
+```bash
+python3 scripts/sync_avvisi.py
+```
+
+### Sul telefono
+
+L’app ricarica i dati quando la riapri e ogni ~15 minuti se resta aperta (pulsante ↻ per aggiornare subito).
+
 ## Prossimi passi (idee)
 
-- Scraper o Action che importa RSS / albo pretorio del comune
 - Mappa con coordinate per ogni chiusura
-- Notifiche push (richiede HTTPS + service worker + opt-in)
+- Notifiche push (richiede opt-in)

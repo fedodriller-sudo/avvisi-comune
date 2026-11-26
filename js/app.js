@@ -162,6 +162,7 @@ function renderMeta() {
   const line = [];
   if (meta?.provincia && meta.provincia !== "—") line.push(meta.provincia);
   if (meta?.aggiornato) line.push(`Aggiornato ${meta.aggiornato}`);
+  if (meta?.sync_feed_attivi > 0) line.push(`Sync automatico attivo`);
   document.getElementById("meta-line").textContent = line.join(" · ");
 }
 
@@ -178,6 +179,14 @@ async function init() {
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
+
+  const REFRESH_MS = 15 * 60 * 1000;
+  setInterval(() => {
+    if (document.visibilityState === "visible") refresh().catch(() => {});
+  }, REFRESH_MS);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") refresh().catch(() => {});
+  });
 }
 
 async function refresh() {

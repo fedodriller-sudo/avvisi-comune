@@ -1,0 +1,31 @@
+{
+  "comune": "Comune di esempio",
+  "provincia": "—",
+  "synced_max_age_days": 120,
+  "default_tipo": "altro",
+  "tipo_keywords": {
+    "chiusura_strada": [
+      "chiusura",
+      "chiuso",
+      "viabilità",
+      "viabilita",
+      "strada",
+      "traffico",
+      "deviazione",
+      "transito"
+    ],
+    "manifesto": ["manifesto", "manifesti", "affissione", "affissioni"],
+    "lavori": ["lavori", "cantiere", "ripavimentazione", "manutenzione"],
+    "ordinanza": ["ordinanza", "divieto", "sosta"],
+    "evento": ["evento", "manifestazione", "mercatino", "sagra"]
+  },
+  "feeds": [
+    {
+      "id": "esempio-albo",
+      "enabled": false,
+      "url": "https://ESEMPIO.COMUNE.IT/albo/rss",
+      "fonte": "Albo pretorio — comune",
+      "nota": "Sostituisci url con il feed RSS dell'albo del tuo comune e metti enabled: true"
+    }
+  ]
+}
