@@ -2,26 +2,13 @@
   "meta": {
     "comune": "Bolzano / Bozen",
     "provincia": "BZ",
-    "aggiornato": "2026-11-26",
+    "aggiornato": "2026-11-27",
     "nota": "Nessun feed attivo: imposta enabled:true in data/sources.json oppure aggiungi avvisi a mano.",
-    "sync_ultimo": "2026-11-26T15:11:34Z",
+    "sync_ultimo": "2026-11-27T15:03:29Z",
     "sync_feed_attivi": 0,
     "sync_errori": null
   },
   "avvisi": [
-    {
-      "id": "2026-w01",
-      "tipo": "chiusura_strada",
-      "titolo": "Via Laurin — cantiere rete gas",
-      "descrizione": "Transito limitato, deviazione segnaletica verso via dei Portici.",
-      "luogo": "Via Laurin, Bolzano",
-      "inizio": "2026-11-24",
-      "fine": "2026-11-29",
-      "fonte": "Comune di Bolzano",
-      "link": "https://www.comune.bolzano.it/informazione_bolzano/",
-      "immagine": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=640&q=80",
-      "priorita": "alta"
-    },
     {
       "id": "2026-w02",
       "tipo": "evento",
@@ -35,6 +22,19 @@
       "link": "https://www.bolzano-bozen.it/",
       "immagine": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=640&q=80",
       "priorita": "normale"
+    },
+    {
+      "id": "2026-w01",
+      "tipo": "chiusura_strada",
+      "titolo": "Via Laurin — cantiere rete gas",
+      "descrizione": "Transito limitato, deviazione segnaletica verso via dei Portici.",
+      "luogo": "Via Laurin, Bolzano",
+      "inizio": "2026-11-24",
+      "fine": "2026-11-29",
+      "fonte": "Comune di Bolzano",
+      "link": "https://www.comune.bolzano.it/informazione_bolzano/",
+      "immagine": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=640&q=80",
+      "priorita": "alta"
     },
     {
       "id": "2026-001",

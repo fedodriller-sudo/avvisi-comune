@@ -1,56 +1,10 @@
 {
   "meta": {
     "zona": "Bolzano / Bozen",
-    "aggiornato": "2026-11-26",
-    "notizie_count": 5
+    "aggiornato": "2026-11-27",
+    "notizie_count": 0
   },
-  "notizie": [
-    {
-      "id": "news-suedtirolnews-8",
-      "data": "2026-11-26",
-      "titolo": "Sanitätsbetrieb bietet kostenlose und anonyme HIV-Tests an",
-      "sommario": "Bozen – HIV bleibt ein relevantes Gesundheitsthema. Darauf haben der Südtiroler Sanitätsbetrieb und seine Partner im Rahmen einer Pressekonferenz am 26. November anlässlich des Welt-AIDS-Tages aufmerksam gemacht. Vorgestellt wurden dabei die aktuelle Entwicklung der HIV-Neudiagnosen und deren Behandlung sowie die diesjährige Präventionsinitiative STOP HIV!, die erstmals auch kostenlose Syphilis-Schnelltests umfasst. Die Zahl der HIV-Neuinfektionen macht […]",
-      "immagine": "https://www.suedtirolnews.it/wp-content/uploads/2026/11/1-1-1.png",
-      "link": "https://www.suedtirolnews.it/chronik/sanitaetsbetrieb-bietet-kostenlose-und-anonyme-hiv-tests-an",
-      "fonte": "Südtirol News"
-    },
-    {
-      "id": "news-suedtirolnews-5",
-      "data": "2026-11-26",
-      "titolo": "Lawinenreport bietet Orientierung, ersetzt aber nicht Beurteilung im Gelände",
-      "sommario": "Bozen – Mit dem Beginn der Wintersaison rückt die Lawinengefahr wieder in den Fokus: Am Donnerstag, 26. November, um 17.00 Uhr veröffentlicht der Lawinenwarndienst die erste Prognose für den Folgetag. Damit liefert der Euregio-Lawinenreport auf www.lawinen.report wieder täglich aktuelle Informationen zur Lawinensituation in Tirol und Südtirol; die ersten Prognosen für das Trentino folgen. Die Informationsplattform […]",
-      "immagine": "https://www.suedtirolnews.it/wp-content/uploads/2026/11/schneeprofilpfelders-fotomichelamunari-scaled.jpg",
-      "link": "https://www.suedtirolnews.it/chronik/lawinenreport-bietet-orientierung-ersetzt-aber-nicht-beurteilung-im-gelaende",
-      "fonte": "Südtirol News"
-    },
-    {
-      "id": "news-suedtirolnews-4",
-      "data": "2026-11-26",
-      "titolo": "Land und Charité Berlin besiegeln strategische Forschungskooperation",
-      "sommario": "Berlin/Bozen – Südtirol baut seine internationale Zusammenarbeit in der medizinischen Forschung aus. Gesundheitslandesrat Hubert Messner hat am 26. November in Berlin mit Prof. Dr. Britta Eickholt, stellvertretende Dekanin der Charité – Universitätsmedizin Berlin, ein Memorandum of Understanding zur strategischen Forschungskooperation unterzeichnet. Damit wollen das Land Südtirol und die Charité langfristig vor allem die biomedizinische Forschung, […]",
-      "immagine": "https://www.suedtirolnews.it/wp-content/uploads/2026/11/unterzeichnung-mou-mit-britta-eickholt-3-sv.jpeg",
-      "link": "https://www.suedtirolnews.it/politik/land-und-charite-berlin-besiegeln-strategische-forschungskooperation",
-      "fonte": "Südtirol News"
-    },
-    {
-      "id": "news-suedtirolnews-9",
-      "data": "2026-11-26",
-      "titolo": "Fahrrad in Zürich gestohlen und in Bozen dank GPS aufgespürt",
-      "sommario": "Bozen – Die Bozner Ortspolizei hat am Mittwochnachmittag ein in Zürich gestohlenes Fahrrad in Südtirols Landeshauptstadt geortet und sichergestellt. Ein Mann wurde wegen Hehlerei angezeigt. Das Fahrrad konnte dank eines GPS-Geräts aufgespürt werden, das der Besitzer im Fahrgestell versteckt hatte. Der rechtmäßige Eigentümer – ein in der Schweiz wohnhafter Pole – hat dem Kommando der […]",
-      "immagine": "https://www.suedtirolnews.it/wp-content/uploads/2026/11/screenshot-2026-11-26-144109.png",
-      "link": "https://www.suedtirolnews.it/chronik/fahrrad-in-zuerich-gestohlen-und-in-bozen-dank-gps-aufgespuert",
-      "fonte": "Südtirol News"
-    },
-    {
-      "id": "news-suedtirolnews-7",
-      "data": "2026-11-26",
-      "titolo": "Die Impf-Open-Days für über 60-Jährige sind wieder da",
-      "sommario": "Bozen – Im Dezember besteht erneut die Möglichkeit, das Impfangebot in den Krankenhäusern Bozen, Brixen, Bruneck und Meran zu nutzen. Der Südtiroler Sanitätsbetrieb bietet Personen über 60 Jahren die Möglichkeit, sich gegen Grippe und Covid impfen zu lassen. Das Angebot ist kostenlos und ohne Vormerkung zugänglich. Nachfolgend die Termine und Uhrzeiten. Dienstag, 1.12.2026 Krankenhaus Bozen: […]",
-      "immagine": "https://www.suedtirolnews.it/wp-content/uploads/2024/04/apotheken-wollen-impfungen-anbieten.jpg",
-      "link": "https://www.suedtirolnews.it/chronik/die-impf-open-days-fuer-ueber-60-jaehrige-sind-wieder-da",
-      "fonte": "Südtirol News"
-    }
-  ],
+  "notizie": [],
   "eventi": [
     {
       "id": "evt-bz-001",
