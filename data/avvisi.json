@@ -2,9 +2,9 @@
   "meta": {
     "comune": "Bolzano / Bozen",
     "provincia": "BZ",
-    "aggiornato": "2026-12-06",
+    "aggiornato": "2026-12-07",
     "nota": "Nessun feed attivo: imposta enabled:true in data/sources.json oppure aggiungi avvisi a mano.",
-    "sync_ultimo": "2026-12-06T14:23:23Z",
+    "sync_ultimo": "2026-12-07T16:57:29Z",
     "sync_feed_attivi": 0,
     "sync_errori": null
   },
